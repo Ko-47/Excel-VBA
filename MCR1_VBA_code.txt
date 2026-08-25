@@ -1,0 +1,174 @@
+Sub LoopThroughFiles()
+
+Dim wkBk As Workbook                     '화면에 활성화된 파일을 넣을 변수
+    Dim s As Long                                  '시트의 개수를 넣을 변수
+    Dim strName As String                       '(확장자 제거한)파일 이름을 넣을 변수
+
+
+
+
+
+    Dim xFd As FileDialog
+    Dim xFdItem As Variant
+    Dim xFileName As String
+    Set xFd = Application.FileDialog(msoFileDialogFolderPicker)
+    If xFd.Show = -1 Then
+        xFdItem = xFd.SelectedItems(1) & Application.PathSeparator
+        xFileName = Dir(xFdItem & "*.csv*")
+        Do While xFileName <> ""
+            With Workbooks.Open(xFdItem & xFileName)
+                'your code here
+                  Range("V1").Select
+                  ActiveCell.FormulaR1C1 = "Sheet1"
+                  ActiveSheet.Name = ActiveSheet.Range("V1").Value
+                  Columns("M:P").Select
+                  Selection.Copy
+                  Sheets.Add After:=ActiveSheet
+                  ActiveSheet.Paste
+                    Range("F1").Select
+                  Application.CutCopyMode = False
+                ActiveCell.FormulaR1C1 = "absID"
+    Range("G1").Select
+    ActiveCell.FormulaR1C1 = "VG"
+    Range("H1").Select
+    ActiveCell.FormulaR1C1 = "absIG"
+    Range("I1").Select
+    ActiveCell.FormulaR1C1 = "RootabsID"
+    Range("F2").Select
+    ActiveCell.FormulaR1C1 = "=ABS(RC[-4])"
+    Range("F2").Select
+    Selection.AutoFill Destination:=Range("F2:F123"), Type:=xlFillDefault
+    Range("F2:F123").Select
+    ActiveWindow.SmallScroll Down:=-129
+    Range("G2").Select
+    ActiveCell.FormulaR1C1 = "=RC[-4]"
+    Range("G2").Select
+    Selection.AutoFill Destination:=Range("G2:G123"), Type:=xlFillDefault
+    Range("G2:G123").Select
+    ActiveWindow.SmallScroll Down:=-138
+    Range("H2").Select
+    ActiveCell.FormulaR1C1 = "=ABS(RC[-4])"
+    Range("H2").Select
+    Selection.AutoFill Destination:=Range("H2:H123"), Type:=xlFillDefault
+    Range("H2:H123").Select
+    ActiveWindow.SmallScroll Down:=-129
+    Range("I2").Select
+    ActiveCell.FormulaR1C1 = "=SQRT(ABS(RC[-7]))"
+    Range("I2").Select
+    Selection.AutoFill Destination:=Range("I2:I62"), Type:=xlFillDefault
+    Range("I2:I62").Select
+    ActiveWindow.SmallScroll Down:=-84
+    Range("K1").Select
+    ActiveCell.FormulaR1C1 = "slope"
+    Range("L1").Select
+    ActiveCell.FormulaR1C1 = "intercept"
+    Range("M1").Select
+    ActiveCell.FormulaR1C1 = "width"
+    Range("N1").Select
+    ActiveCell.FormulaR1C1 = "length"
+    Range("O1").Select
+    ActiveCell.FormulaR1C1 = "capacitance"
+    Range("K3").Select
+    ActiveCell.FormulaR1C1 = "mobility"
+    Range("L3").Select
+    ActiveCell.FormulaR1C1 = "vth"
+    Range("M3").Select
+    ActiveCell.FormulaR1C1 = "on current"
+    Range("K2").Select
+    ActiveCell.FormulaR1C1 = "=SLOPE(R[55]C[-2]:R[60]C[-2],R[55]C[-4]:R[60]C[-4])"
+    Range("K3").Select
+    ActiveWindow.SmallScroll Down:=-18
+    Range("L2").Select
+    ActiveCell.FormulaR1C1 = _
+        "=INTERCEPT(R[55]C[-3]:R[60]C[-3],R[55]C[-5]:R[60]C[-5])"
+    Range("L3").Select
+    ActiveWindow.SmallScroll Down:=-18
+    Range("M2").Select
+    ActiveCell.FormulaR1C1 = "1000"
+    Range("N2").Select
+    ActiveCell.FormulaR1C1 = "50"
+    Range("O2").Select
+    ActiveCell.FormulaR1C1 = "5.80E-09"
+    Range("K4").Select
+    ActiveCell.FormulaR1C1 = "=R[-2]C^2*2*R[-2]C[3]/R[-2]C[2]/R[-2]C[4]"
+    Range("L4").Select
+    ActiveCell.FormulaR1C1 = "=-R[-2]C/R[-2]C[-1]"
+    Range("M4").Select
+    ActiveCell.FormulaR1C1 = "=R[58]C[-7]"
+    Range("M5").Select
+    ActiveWindow.SmallScroll Down:=-24
+    Sheets.Add After:=ActiveSheet
+    ActiveCell.FormulaR1C1 = "file name"
+    Range("B1").Select
+    ActiveCell.FormulaR1C1 = "slope"
+    Range("C1").Select
+    ActiveCell.FormulaR1C1 = "intercept"
+    Range("D1").Select
+    ActiveCell.FormulaR1C1 = "width"
+    Range("E1").Select
+    ActiveCell.FormulaR1C1 = "length"
+    Range("F1").Select
+    ActiveCell.FormulaR1C1 = "mobility"
+    Range("G1").Select
+    ActiveCell.FormulaR1C1 = "vth"
+    Range("F1:G1").Select
+    Selection.Cut Destination:=Range("G1:H1")
+    Range("F1").Select
+    ActiveCell.FormulaR1C1 = "capacitance"
+    Range("I1").Select
+    ActiveCell.FormulaR1C1 = "on current"
+    Range("A2").Select
+    ActiveCell.FormulaR1C1 = _
+        "=MID(CELL(""filename""),FIND(""["",CELL(""filename""))+1,FIND(""."",CELL(""filename""))-FIND(""["",CELL(""filename""))-1)"
+    Range("B2").Select
+    ActiveCell.FormulaR1C1 = "=Sheet2!RC[9]"
+    Range("C2").Select
+    ActiveCell.FormulaR1C1 = "=Sheet2!RC[9]"
+    Range("D2").Select
+    ActiveCell.FormulaR1C1 = "=Sheet2!RC[9]"
+    Range("E2").Select
+    ActiveCell.FormulaR1C1 = "=Sheet2!RC[9]"
+    Range("F2").Select
+    ActiveCell.FormulaR1C1 = "=Sheet2!RC[9]"
+    Range("F3").Select
+    Sheets("Sheet3").Select
+    Range("G2").Select
+    ActiveCell.FormulaR1C1 = "=Sheet2!R[2]C[4]"
+    Range("H2").Select
+    ActiveCell.FormulaR1C1 = "=Sheet2!R[2]C[4]"
+    Range("I2").Select
+    ActiveCell.FormulaR1C1 = "=Sheet2!R[2]C[4]"
+    Range("I3").Select
+    Columns("A:A").EntireColumn.AutoFit
+    Columns("F:F").EntireColumn.AutoFit
+    
+
+    Application.ScreenUpdating = False    '화면 업데이트 (일시) 정지
+    Set wkBk = ActiveWorkbook               '화면에 활성화된 시트를 변수에 넣음
+   
+    For s = 1 To Worksheets.Count           '1부터 시트 개수만큼 반복
+        Worksheets(s).Select (False)         '시트를 앞시트에 더하여 선택
+    Next s
+ 
+
+    Windows(1).SelectedSheets.Copy      '선택된 시트를 (새로운 시트에)복사
+    strName = Split(wkBk.Name, ".")(0)     '(확장자 제거한) 파일이름을 변수에 넣음
+   
+    On Error Resume Next                        '에러 발생해도 다음코드 진행
+    ActiveWorkbook.SaveAs wkBk.Path & "\" & strName & ".xlsx"
+                                                           '파일을 .xlsx 형식의 다른이름으로 저장
+    ActiveWorkbook.Close False               '(복사된 새로운 파일) 저장없이 파일닫기
+   
+    Worksheets(1).Select                         '1번시트를 활성화
+
+
+    ActiveWorkbook.Close False
+
+
+            End With
+
+
+            xFileName = Dir
+        Loop
+    End If
+End Sub

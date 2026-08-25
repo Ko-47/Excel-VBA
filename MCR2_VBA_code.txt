@@ -1,0 +1,73 @@
+Option Explicit
+
+Sub Combine_Row_In_Folder_1()
+
+    Dim strSht As String                                 '시트 이름을 넣을 변수
+    Dim strRow As String                                  '가져올 열 넣을 변수
+    Dim strAddr As String                                 '행의 주소를 절대주소로 하여 넣을 변수
+    Dim rngData As Range                              '가져올 데이터 영역 넣을 변수
+    Dim strPath As String                               '폴더의 경로를 넣을 변수
+    Dim fileName As String                             '각 파일 이름을 넣을 변수
+    Dim rngT As Range                                   '각 열이 복사될 위치 넣을 영역변수
+    
+    Application.ScreenUpdating = False         '화면 업데이트 (일시) 정지
+    ActiveSheet.UsedRange.Offset(, 1).ClearContents
+                                                                       '기존데이터 삭제
+    strSht = "Sheet3"                                       '데이터가 저장된 시트의 이름
+    strRow = 2                                                 '가져올 행을 변수에 넣음
+    
+    strAddr = "$" & strRow & ":$" & strRow  '가져올 행을 절대주소로 만듬
+    '-----------------------------------------------------------------------
+    ' 폴더 선택하는 창 출력 후 폴더 경로 추출하는 코드
+    '-----------------------------------------------------------------------
+    With Application.FileDialog(msoFileDialogFolderPicker)  '폴더선택 창에서
+        .Show                                                     '폴더 선택창 띄우기
+ 
+        If .SelectedItems.Count = 0 Then          '취소 선택 시
+            Exit Sub                                              '매크로 중단
+        Else                                                        '폴더를 선택한 경우
+            strPath = .SelectedItems(1) & "\"       '폴더 경로를 변수에 넣음
+        End If
+    End With
+    
+    '-----------------------------------------------------
+    ' 폴더내 파일 유무를 확인하는 코드
+    '-----------------------------------------------------
+    fileName = Dir(strPath & "*.xls*")               '(폴더내)각 엑셀파일 이름을 변수에 넣음
+ 
+    If fileName = "" Then                                   '폴더에 파일이 없으면
+        MsgBox "폴더에 엑셀 파일이 없음."      '메시지 출력
+        Exit Sub                                                   '매크로 중단
+    End If
+            
+    Do While fileName <> ""                             '이름이 없지 않다면, 즉, 파일이 존재하면
+        
+        Set rngT = Cells(Rows.Count, "A").End(3)(2) '각 행이 복사되는 기준위치를 변수에
+        
+        '------------------------------------------------------------------------------------------
+        ' 배열수식을 이용하여 데이터 가져오고 수식을 값으로 변환하는 코드
+        '------------------------------------------------------------------------------------------
+        rngT.Formula = "=COUNTA('" & strPath & "[" & fileName & "]" _
+            & strSht & "'!" & strAddr & ")"                  '1행의 데이터 개수를 찾아 변수에 넣음
+                                                                          
+        Set rngData = Cells(strRow, 1).Resize(, rngT.Value) '가져올 행 주소를 변수에 넣음
+                                                                          
+        With rngT.Offset(, 1).Resize(1, rngT.Value)   '각 행의 데이터
+            .FormulaArray = "='" & strPath & "[" & fileName & "]" _
+                & strSht & "'!" & rngData.Address(1, 1, 1)
+                                                                          '데이터 영역을 배열 이용하여 가져옴
+            .Value = .Value                                     '셀의 수식을 값으로 바꿈
+        End With
+        
+        rngT = fileName                                        '1행에 파일 이름을 넣음
+        
+        fileName = Dir                                           '다음 파일을 파일이름에 넣음
+    Loop                                                              '무한 반복
+
+    Columns.AutoFit                                           '열너비 자동 맞춤
+    
+    MsgBox "매크로가 종료되었습니다."         '종료 메시지창 출력
+    
+    Set rngT = Nothing                                       '개체변수들 초기화(메모리 비우기)
+    Set rngData = Nothing
+End Sub
